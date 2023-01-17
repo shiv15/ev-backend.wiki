@@ -2,7 +2,7 @@ Issue: https://github.com/shiv15/ev-backend/issues/4
 
 Change the table name from customers to users
 
-###Changes
+### Changes
 
 Added migration file.
 
