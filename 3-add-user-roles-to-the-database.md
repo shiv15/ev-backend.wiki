@@ -6,4 +6,37 @@ Currently, there are no roles within the user or any type of authorization. Add 
 
 Changes:
 1. Create a column to the table: `Customer`, called `Roles`.
-2. Add the checks for each of the crud operations.
+2. Add the checks for each of the crud operations whenever they are added.
+
+### Changes
+
+Added migration file.
+
+**migrations/20230117182600-add-roles-column.js**
+
+```
+module.exports = {
+    async up(queryInterface, Sequelize) {
+      const transaction = await queryInterface.sequelize.transaction();
+      try {
+        await queryInterface.addColumn(
+          'Customers',
+          'roles',
+          {
+            type: Sequelize.DataTypes.STRING,
+            allowNull: false,
+            defaultValue: "user"
+          },
+          { transaction }
+        );
+        await transaction.commit();
+      } catch (err) {
+        await transaction.rollback();
+        throw err;
+      }
+    }
+  };
+
+```
+
+
